@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Portal - TeachCreate.io</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #4F46E5;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #6B7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav a:hover, .nav a.active {
+            background: #F3F4F6;
+            color: #4F46E5;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4F46E5, #F59E0B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .page-title-section {
+            flex: 1;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #6B7280;
+            font-size: 1.125rem;
+        }
+
+        .upload-button {
+            background: #4F46E5;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .upload-button:hover {
+            background: #3730A3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6B7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Filter and Search Bar */
+        .controls-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .status-filters {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .filter-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: #F3F4F6;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        .filter-pill:hover {
+            border-color: #4F46E5;
+            color: #4F46E5;
+        }
+
+        .filter-pill.active {
+            background: #4F46E5;
+            color: white;
+            border-color: #4F46E5;
+        }
+
+        .search-sort-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            background: #F9FAFB;
+            transition: all 0.2s ease;
+            width: 250px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4F46E5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6B7280;
+        }
+
+        .sort-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            background: #F9FAFB;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: #4F46E5;
+            background: white;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            border-color: #4F46E5;
+        }
+
+        .tool-thumbnail {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-status {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-published {
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+        }
+
+        .status-processing {
+            background: rgba(245, 158, 11, 0.9);
+            color: white;
+        }
+
+        .status-archived {
+            background: rgba(107, 114, 128, 0.9);
+            color: white;
+        }
+
+        .tool-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        .tool-card:hover .tool-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .action-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .tool-info {
+            padding: 1.5rem;
+        }
+
+        .tool-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .tool-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        .tool-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #F3F4F6;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+        }
+
+        .stat-text {
+            color: #6B7280;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: #6B7280;
+        }
+
+        .modal-content {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .file-upload {
+            border: 2px dashed #D1D5DB;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .file-upload:hover {
+            border-color: #4F46E5;
+            background: #F9FAFB;
+        }
+
+        .file-upload.dragover {
+            border-color: #4F46E5;
+            background: #EEF2FF;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text {
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            color: #9CA3AF;
+            font-size: 0.875rem;
+        }
+
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            min-height: 48px;
+            cursor: text;
+        }
+
+        .tag-input-container:focus-within {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .tag {
+            background: #4F46E5;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag-remove {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .tag-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 100px;
+            font-size: 1rem;
+        }
+
+        .modal-actions {
+            padding: 1rem 2rem 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .modal-button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .primary-button {
+            background: #4F46E5;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #3730A3;
+        }
+
+        .secondary-button {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .secondary-button:hover {
+            background: #E5E7EB;
+        }
+
+        /* Analytics Section */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .analytics-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #F3F4F6, #E5E7EB);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6B7280;
+            font-style: italic;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .review-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #F3F4F6;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10B981, #3B82F6);
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .review-rating {
+            color: #F59E0B;
+            font-size: 0.875rem;
+        }
+
+        .review-text {
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .review-action {
+            background: none;
+            border: 1px solid #E5E7EB;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+        }
+
+        .review-action:hover {
+            border-color: #4F46E5;
+            color: #4F46E5;
+        }
+
+        /* Version History */
+        .version-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .version-info {
+            flex: 1;
+        }
+
+        .version-number {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .version-date {
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        .version-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .version-action {
+            padding: 0.5rem 1rem;
+            border: 1px solid #E5E7EB;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: #6B7280;
+            transition: all 0.2s ease;
+        }
+
+        .version-action:hover {
+            border-color: #4F46E5;
+            color: #4F46E5;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6B7280;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .empty-description {
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .controls-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-sort-section {
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                width: 95vw;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">TeachCreate.io</a>
+            <nav class="nav">
+                <a href="#" class="active">Creator Portal</a>
+                <a href="#">My Toolkit</a>
+                <a href="#">Explore</a>
+            </nav>
+            <div class="user-avatar">KS</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1 class="page-title">Creator Portal</h1>
+                <p class="page-subtitle">Manage your educational tools and track performance</p>
+            </div>
+            <button class="upload-button" onclick="openUploadModal()">
+                <span>📤</span>
+                Upload New Creation
+            </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">$2,847</div>
+                <div class="stat-label">Total Earnings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value">1,234</div>
+                <div class="stat-label">Total Sales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">❤️</div>
+                <div class="stat-value">892</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">4.8</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-section">
+            <div class="controls-row">
+                <div class="status-filters">
+                    <div class="filter-pill active" data-status="all">All Tools</div>
+                    <div class="filter-pill" data-status="published">Published</div>
+                    <div class="filter-pill" data-status="processing">Processing</div>
+                    <div class="filter-pill" data-status="archived">Archived</div>
+                </div>
+                <div class="search-sort-section">
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search your creations...">
+                    </div>
+                    <select class="sort-select">
+                        <option>Most Recent</option>
+                        <option>Most Sold</option>
+                        <option>Most Liked</option>
+                        <option>Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid" id="toolsGrid">
+            <div class="tool-card" data-status="published">
+                <div class="tool-thumbnail" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="tool-status status-published">Published</div>
+                    <div class="tool-actions">
+                        <button class="action-btn" onclick="openSettingsModal('QOTD Attendance Tracker')" title="Settings">⚙️</button>
+                        <button class="action-btn" onclick="duplicateTool()" title="Duplicate">📋</button>
+                    </div>
+                </div>
+                <div class="tool-info">
+                    <h3 class="tool-name">QOTD Attendance Tracker</h3>
+                    <div class="tool-meta">
+                        <span>$15.00</span>
+                        <span>•</span>
+                        <span>Space Theme</span>
+                        <span>•</span>
+                        <span>2 days ago</span>
+                    </div>
+                    <div class="tool-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">47</div>
+                            <div class="stat-text">Sales</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">124</div>
+                            <div class="stat-text">Favorites</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-text">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-status="published">
+                <div class="tool-thumbnail" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="tool-status status-published">Published</div>
+                    <div class="tool-actions">
+                        <button class="action-btn" onclick="openSettingsModal('Math Adventure Games')" title="Settings">⚙️</button>
+                        <button class="action-btn" onclick="duplicateTool()" title="Duplicate">📋</button>
+                    </div>
+                </div>
+                <div class="tool-info">
+                    <h3 class="tool-name">Math Adventure Games</h3>
+                    <div class="tool-meta">
+                        <span>$12.00</span>
+                        <span>•</span>
+                        <span>Interactive</span>
+                        <span>•</span>
+                        <span>1 week ago</span>
+                    </div>
+                    <div class="tool-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">89</div>
+                            <div class="stat-text">Sales</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">203</div>
+                            <div class="stat-text">Favorites</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.9</div>
+                            <div class="stat-text">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-status="processing">
+                <div class="tool-thumbnail" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="tool-status status-processing">Processing</div>
+                    <div class="tool-actions">
+                        <button class="action-btn" onclick="openSettingsModal('Reading Comprehension Kit')" title="Settings">⚙️</button>
+                        <button class="action-btn" onclick="duplicateTool()" title="Duplicate">📋</button>
+                    </div>
+                </div>
+                <div class="tool-info">
+                    <h3 class="tool-name">Reading Comprehension Kit</h3>
+                    <div class="tool-meta">
+                        <span>$18.00</span>
+                        <span>•</span>
+                        <span>Assessment</span>
+                        <span>•</span>
+                        <span>3 hours ago</span>
+                    </div>
+                    <div class="tool-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">-</div>
+                            <div class="stat-text">Sales</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">-</div>
+                            <div class="stat-text">Favorites</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">-</div>
+                            <div class="stat-text">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-status="published">
+                <div class="tool-thumbnail" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="tool-status status-published">Published</div>
+                    <div class="tool-actions">
+                        <button class="action-btn" onclick="openSettingsModal('Science Lab Simulator')" title="Settings">⚙️</button>
+                        <button class="action-btn" onclick="duplicateTool()" title="Duplicate">📋</button>
+                    </div>
+                </div>
+                <div class="tool-info">
+                    <h3 class="tool-name">Science Lab Simulator</h3>
+                    <div class="tool-meta">
+                        <span>$25.00</span>
+                        <span>•</span>
+                        <span>Simulation</span>
+                        <span>•</span>
+                        <span>2 weeks ago</span>
+                    </div>
+                    <div class="tool-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">156</div>
+                            <div class="stat-text">Sales</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">287</div>
+                            <div class="stat-text">Favorites</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.7</div>
+                            <div class="stat-text">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card" data-status="archived">
+                <div class="tool-thumbnail" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                    <div class="tool-status status-archived">Archived</div>
+                    <div class="tool-actions">
+                        <button class="action-btn" onclick="openSettingsModal('Old Behavior Chart')" title="Settings">⚙️</button>
+                        <button class="action-btn" onclick="duplicateTool()" title="Duplicate">📋</button>
+                    </div>
+                </div>
+                <div class="tool-info">
+                    <h3 class="tool-name">Old Behavior Chart</h3>
+                    <div class="tool-meta">
+                        <span>$8.00</span>
+                        <span>•</span>
+                        <span>Behavior</span>
+                        <span>•</span>
+                        <span>3 months ago</span>
+                    </div>
+                    <div class="tool-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">23</div>
+                            <div class="stat-text">Sales</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">45</div>
+                            <div class="stat-text">Favorites</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.2</div>
+                            <div class="stat-text">Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Upload New Creation</h2>
+                <p class="modal-subtitle">Share your educational tool with other teachers</p>
+            </div>
+            <div class="modal-content">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label class="form-label">Tool Name *</label>
+                        <input type="text" class="form-input" placeholder="Enter your tool name..." required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Price *</label>
+                            <input type="number" class="form-input" placeholder="15.00" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-input" required>
+                                <option value="">Select category...</option>
+                                <option value="attendance">Attendance</option>
+                                <option value="math">Math</option>
+                                <option value="reading">Reading</option>
+                                <option value="science">Science</option>
+                                <option value="games">Games</option>
+                                <option value="assessment">Assessment</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-input form-textarea" placeholder="Describe your tool and how it helps teachers..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tags</label>
+                        <div class="tag-input-container" id="tagContainer">
+                            <input type="text" class="tag-input" placeholder="Add tags..." id="tagInput">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tool Type *</label>
+                        <select class="form-input" required>
+                            <option value="">Select tool type...</option>
+                            <option value="interactive">Interactive Tool</option>
+                            <option value="template">Template</option>
+                            <option value="game">Educational Game</option>
+                            <option value="assessment">Assessment Tool</option>
+                            <option value="resource">Resource Pack</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Thumbnail & Demo Files</label>
+                        <div class="file-upload" id="fileUpload">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">Drag & drop files here or click to browse</div>
+                            <div class="upload-hint">Supported: PNG, JPG, MP4, ZIP (Max 50MB)</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-button secondary-button" onclick="closeUploadModal()">Cancel</button>
+                <button class="modal-button secondary-button" onclick="saveDraft()">Save Draft</button>
+                <button class="modal-button primary-button" onclick="publishTool()">Publish Tool</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="settingsTitle">Tool Settings</h2>
+                <p class="modal-subtitle">Manage your tool settings and view analytics</p>
+            </div>
+            <div class="modal-content">
+                <!-- Analytics Section -->
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3 class="analytics-title">📊 Sales Trend (30 days)</h3>
+                        <div class="chart-placeholder">Sales chart would go here</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3 class="analytics-title">❤️ Favorites Trend (30 days)</h3>
+                        <div class="chart-placeholder">Favorites chart would go here</div>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="reviews-section">
+                    <h3 class="analytics-title">⭐ Recent Reviews</h3>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar"></div>
+                                <div>
+                                    <div class="reviewer-name">Jennifer M.</div>
+                                    <div class="review-rating">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">This tool has completely transformed my morning routine! My students love the space theme and it makes attendance so much more engaging.</p>
+                        <div class="review-actions">
+                            <button class="review-action">Reply</button>
+                            <button class="review-action">Like</button>
+                            <button class="review-action">Report</button>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar" style="background: linear-gradient(135deg, #F59E0B, #EF4444);"></div>
+                                <div>
+                                    <div class="reviewer-name">Mark T.</div>
+                                    <div class="review-rating">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">Great concept and execution. Would love to see more customization options for different grade levels.</p>
+                        <div class="review-actions">
+                            <button class="review-action">Reply</button>
+                            <button class="review-action">Like</button>
+                            <button class="review-action">Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Version History -->
+                <div class="analytics-card">
+                    <h3 class="analytics-title">📝 Version History</h3>
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-number">Version 2.1</div>
+                            <div class="version-date">March 15, 2024 - Current</div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="version-action">View</button>
+                            <button class="version-action">Download</button>
+                        </div>
+                    </div>
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-number">Version 2.0</div>
+                            <div class="version-date">March 10, 2024</div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="version-action">View</button>
+                            <button class="version-action">Restore</button>
+                        </div>
+                    </div>
+                    <div class="version-item">
+                        <div class="version-info">
+                            <div class="version-number">Version 1.0</div>
+                            <div class="version-date">March 1, 2024</div>
+                        </div>
+                        <div class="version-actions">
+                            <button class="version-action">View</button>
+                            <button class="version-action">Restore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-button secondary-button" onclick="archiveTool()">Archive Tool</button>
+                <button class="modal-button secondary-button" onclick="deleteTool()">Delete Tool</button>
+                <button class="modal-button secondary-button" onclick="closeSettingsModal()">Close</button>
+                <button class="modal-button primary-button" onclick="editTool()">Edit Tool</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                
+                const status = pill.dataset.status;
+                filterTools(status);
+            });
+        });
+
+        function filterTools(status) {
+            const tools = document.querySelectorAll('.tool-card');
+            tools.forEach(tool => {
+                if (status === 'all' || tool.dataset.status === status) {
+                    tool.style.display = 'block';
+                } else {
+                    tool.style.display = 'none';
+                }
+            });
+        }
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const tools = document.querySelectorAll('.tool-card');
+            
+            tools.forEach(tool => {
+                const toolName = tool.querySelector('.tool-name').textContent.toLowerCase();
+                if (toolName.includes(query)) {
+                    tool.style.display = 'block';
+                } else {
+                    tool.style.display = 'none';
+                }
+            });
+        });
+
+        // Upload Modal
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Settings Modal
+        function openSettingsModal(toolName) {
+            document.getElementById('settingsTitle').textContent = `${toolName} - Settings`;
+            document.getElementById('settingsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tag input functionality
+        const tagInput = document.getElementById('tagInput');
+        const tagContainer = document.getElementById('tagContainer');
+        let tags = [];
+
+        tagInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                const tag = tagInput.value.trim();
+                if (tag && !tags.includes(tag)) {
+                    addTag(tag);
+                    tagInput.value = '';
+                }
+            }
+        });
+
+        function addTag(tagText) {
+            tags.push(tagText);
+            const tagElement = document.createElement('div');
+            tagElement.className = 'tag';
+            tagElement.innerHTML = `
+                ${tagText}
+                <button class="tag-remove" onclick="removeTag('${tagText}', this.parentElement)">×</button>
+            `;
+            tagContainer.insertBefore(tagElement, tagInput);
+        }
+
+        function removeTag(tagText, tagElement) {
+            tags = tags.filter(tag => tag !== tagText);
+            tagElement.remove();
+        }
+
+        // File upload functionality
+        const fileUpload = document.getElementById('fileUpload');
+        
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        fileUpload.addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.multiple = true;
+            input.accept = '.png,.jpg,.jpeg,.mp4,.zip';
+            input.onchange = (e) => handleFiles(Array.from(e.target.files));
+            input.click();
+        });
+
+        function handleFiles(files) {
+            files.forEach(file => {
+                console.log('Uploaded file:', file.name);
+                // In real app, would handle file upload
+            });
+            
+            fileUpload.innerHTML = `
+                <div class="upload-icon">✅</div>
+                <div class="upload-text">${files.length} file(s) uploaded successfully</div>
+                <div class="upload-hint">Click to add more files</div>
+            `;
+        }
+
+        // Tool actions
+        function saveDraft() {
+            const button = event.target;
+            button.textContent = 'Saving...';
+            button.style.background = '#F59E0B';
+            
+            setTimeout(() => {
+                button.textContent = 'Saved!';
+                button.style.background = '#10B981';
+                setTimeout(() => {
+                    button.textContent = 'Save Draft';
+                    button.style.background = '#F3F4F6';
+                    closeUploadModal();
+                }, 1000);
+            }, 1500);
+        }
+
+        function publishTool() {
+            const button = event.target;
+            button.textContent = 'Publishing...';
+            button.style.background = '#F59E0B';
+            
+            setTimeout(() => {
+                button.textContent = 'Published!';
+                button.style.background = '#10B981';
+                setTimeout(() => {
+                    button.textContent = 'Publish Tool';
+                    button.style.background = '#4F46E5';
+                    closeUploadModal();
+                    // Add new tool to grid
+                    alert('Tool published successfully!');
+                }, 1000);
+            }, 2000);
+        }
+
+        function duplicateTool() {
+            alert('Tool duplicated! Opening in editor...');
+        }
+
+        function editTool() {
+            alert('Opening tool editor...');
+        }
+
+        function archiveTool() {
+            if (confirm('Are you sure you want to archive this tool?')) {
+                alert('Tool archived successfully!');
+                closeSettingsModal();
+            }
+        }
+
+        function deleteTool() {
+            if (confirm('Are you sure you want to delete this tool? This action cannot be undone.')) {
+                alert('Tool deleted successfully!');
+                closeSettingsModal();
+            }
+        }
+
+        // Review actions
+        document.querySelectorAll('.review-action').forEach(button => {
+            button.addEventListener('click', () => {
+                const action = button.textContent;
+                if (action === 'Reply') {
+                    const reply = prompt('Enter your reply:');
+                    if (reply) {
+                        alert('Reply posted successfully!');
+                    }
+                } else if (action === 'Like') {
+                    button.textContent = 'Liked ❤️';
+                    button.style.color = '#EF4444';
+                } else if (action === 'Report') {
+                    if (confirm('Report this review for inappropriate content?')) {
+                        alert('Review reported. Thank you for helping keep our community safe.');
+                    }
+                }
+            });
+        });
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Sort functionality
+        document.querySelector('.sort-select').addEventListener('change', (e) => {
+            const sortBy = e.target.value;
+            const toolsGrid = document.getElementById('toolsGrid');
+            const tools = Array.from(toolsGrid.children);
+            
+            // Simple sort simulation
+            tools.sort((a, b) => {
+                if (sortBy === 'Most Recent') {
+                    return Math.random() - 0.5; // Random for demo
+                }
+                return Math.random() - 0.5;
+            });
+            
+            tools.forEach(tool => toolsGrid.appendChild(tool));
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c52d369270d484',t:'MTc1NDcyMDczMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
